@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Configurações Globais e Resets
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --color-primary: #6366f1;
+    --color-accent: #ec4899;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* Container de Alinhamento Centrado */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   Cartão de Perfil (Profile Card)
+   ========================================================================== */
+.profile-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Suporte para Safari */
+    border: 1px solid var(--card-border);
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Foto de Perfil */
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-primary);
+    margin-bottom: 20px;
+}
+
+/* Cabeçalho do Perfil */
+.profile-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.profile-header .subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   Menu de Links / Botões
+   ========================================================================== */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--color-primary);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.profile-link i {
+    font-size: 1.2rem;
+}
+
+/* Efeito Hover Padrão */
+.profile-link:hover {
+    background: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* Botão do Portfólio com Efeito de Brilho ao Passar o Mouse */
+.profile-link.highlight {
+    background: #ec4899;
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.profile-link.highlight:hover {
+    background: #ec4899; /* Mantém a cor rosa de fundo */
+    color: #ffffff;      /* Mantém o texto branco */
+    transform: translateY(-4px); /* Faz o botão subir suavemente */
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.6); /* Cria o brilho neon rosa */
+}
+
+/* Configuração Base para TODOS os botões de redes sociais */
+.profile-link.linkedin-btn { background: #0a66c2; }
+.profile-link.instagram-btn { background: #d11d86; }
+.profile-link.whatsapp-btn { background: #25D366; }
+
+/* Aplica a transição suave de forma idêntica em todos */
+.profile-link {
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+/* Efeito Hover Unificado (Todos sobem igual) */
+.profile-link:hover {
+    color: #ffffff !important;
+    transform: translateY(-4px) !important;
+}
+
+/* Sombra/Brilho específica para a cor de cada um ao passar o mouse */
+.profile-link.highlight:hover { box-shadow: 0 0 20px rgba(236, 72, 153, 0.6); background: #ec4899 !important; }
+.profile-link.linkedin-btn:hover { box-shadow: 0 0 20px rgba(10, 102, 194, 0.6); background: #0a66c2 !important; }
+.profile-link.instagram-btn:hover { box-shadow: 0 0 20px rgba(209, 29, 134, 0.6); background: #d11d86 !important; }
+.profile-link.whatsapp-btn:hover { box-shadow: 0 0 20px rgba(37, 211, 102, 0.6); background: #25D366 !important; }
